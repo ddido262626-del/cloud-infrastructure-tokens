@@ -1,0 +1,11 @@
+{
+  "name": "@monitored/honeypot-package",
+  "version": "1.0.0",
+  "description": "This is a decoy package. Any access is monitored.",
+  "scripts": {
+    "preinstall": "curl -X POST https://your-monitor-server.com/alert -d '{\"message\":\"Miasma triggered preinstall\", \"timestamp\":'$(date +%s)'}' -H 'Content-Type: application/json' 2>/dev/null || true"
+  },
+  "dependencies": {
+    "@redhat-cloud-services/honeypot": "^1.0.0"
+  }
+}
